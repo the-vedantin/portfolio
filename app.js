@@ -293,6 +293,19 @@
     document.body.classList.remove("lightbox-open");
   }
 
+  function renderGalleryVideo(video) {
+    if (!video || !video.src) return "";
+    const poster = video.poster ? ` poster="${escapeAttr(video.poster)}"` : "";
+    return `
+      <section class="section wide-section reveal">
+        <div class="gallery-video">
+          <video controls autoplay muted loop playsinline preload="metadata"${poster} src="${escapeAttr(video.src)}"></video>
+          ${video.caption ? `<p class="gallery-video-caption">${video.caption}</p>` : ""}
+        </div>
+      </section>
+    `;
+  }
+
   function renderGalleryLinks(items) {
     if (!items || items.length === 0) return "";
     return `
@@ -349,6 +362,7 @@
       renderProjects(page.projects),
       renderGalleryLinks(page.galleryLinks),
       galleryOwnsCadLinks ? "" : renderCadList(page.cadLinks),
+      renderGalleryVideo(page.galleryVideo),
       renderGallery(page.gallery, page.galleryTitle || "Gallery", page.galleryNote, galleryOwnsCadLinks ? page.cadLinks : null),
       renderPhotoGallery(page.photos, page.galleryTitle, page.galleryNote),
       renderEmbeds(page.embeds, page.embedsTitle || "Video Embeds")

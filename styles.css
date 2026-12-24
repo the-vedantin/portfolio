@@ -668,6 +668,25 @@ iframe {
   background: var(--panel);
 }
 
+.gallery-video {
+  width: min(100%, var(--max));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gallery-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.gallery-video-caption {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
 iframe.embed-large {
   aspect-ratio: 16 / 10;
   min-height: min(78vh, 820px);
