@@ -343,5 +343,50 @@ window.portfolioRenders = [
     "sourceName": "gallery.0.jpg",
     "local": "assets/renders/69-gallery-0.jpg",
     "bytes": 174674
+  },
+  {
+    "sourceName": "Image20.png",
+    "local": "assets/renders/70-image20.jpg",
+    "bytes": 843277
+  },
+  {
+    "sourceName": "Image17.png",
+    "local": "assets/renders/71-image17.jpg",
+    "bytes": 805729
+  },
+  {
+    "sourceName": "Image16_000.png",
+    "local": "assets/renders/72-image16-000.jpg",
+    "bytes": 197940
+  },
+  {
+    "sourceName": "Image13.png",
+    "local": "assets/renders/73-image13.jpg",
+    "bytes": 94587
+  },
+  {
+    "sourceName": "Image12.png",
+    "local": "assets/renders/74-image12.jpg",
+    "bytes": 123988
+  },
+  {
+    "sourceName": "Image11.png",
+    "local": "assets/renders/75-image11.jpg",
+    "bytes": 389594
+  },
+  {
+    "sourceName": "Image5.png",
+    "local": "assets/renders/76-image5.jpg",
+    "bytes": 165130
+  },
+  {
+    "sourceName": "Image4.png",
+    "local": "assets/renders/77-image4.jpg",
+    "bytes": 160573
+  },
+  {
+    "sourceName": "Image31.png",
+    "local": "assets/renders/78-image31.jpg",
+    "bytes": 58795
   }
 ];

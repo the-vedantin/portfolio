@@ -328,9 +328,12 @@ const collectUsedImages = () => {
 if (renderLibrary.length) {
   const cadPage = window.portfolioContent.pages["cad-gallery"];
   const usedImages = collectUsedImages();
-  cadPage.gallery = (window.portfolioRenders || []).filter((item) => !usedImages.has(item.local)).map((item) => ({
-    image: item.local
-  }));
+  cadPage.gallery = (window.portfolioRenders || [])
+    .filter((item) => !usedImages.has(item.local))
+    .reverse()
+    .map((item) => ({
+      image: item.local
+    }));
 }
 
 window.portfolioContent.pages["build-gallery"].gallery = [
