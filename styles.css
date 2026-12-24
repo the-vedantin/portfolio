@@ -669,9 +669,37 @@ iframe {
 }
 
 .gallery-video {
+  position: relative;
   width: min(100%, var(--max));
   margin-left: auto;
   margin-right: auto;
+}
+
+.video-unmute {
+  position: absolute;
+  top: clamp(12px, 2vw, 24px);
+  right: clamp(12px, 2vw, 24px);
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.video-unmute:hover,
+.video-unmute:focus-visible {
+  background: #fff;
+  color: #000;
+}
+
+.video-unmute[hidden] {
+  display: none;
 }
 
 .gallery-video video {

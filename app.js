@@ -293,6 +293,20 @@
     document.body.classList.remove("lightbox-open");
   }
 
+  function setupGalleryVideo() {
+    const video = document.querySelector(".gallery-video video");
+    const button = document.querySelector(".gallery-video .video-unmute");
+    if (!video || !button) return;
+    const sync = () => { button.hidden = !video.muted; };
+    video.addEventListener("volumechange", sync);
+    button.addEventListener("click", () => {
+      video.muted = false;
+      if (video.volume === 0) video.volume = 1;
+      sync();
+    });
+    sync();
+  }
+
   function renderGalleryVideo(video) {
     if (!video || !video.src) return "";
     const poster = video.poster ? ` poster="${escapeAttr(video.poster)}"` : "";
@@ -300,6 +314,7 @@
       <section class="section wide-section reveal">
         <div class="gallery-video">
           <video controls autoplay muted loop playsinline preload="metadata"${poster} src="${escapeAttr(video.src)}"></video>
+          <button class="video-unmute" type="button" aria-label="Unmute video">Unmute</button>
           ${video.caption ? `<p class="gallery-video-caption">${video.caption}</p>` : ""}
         </div>
       </section>
@@ -367,6 +382,7 @@
       renderPhotoGallery(page.photos, page.galleryTitle, page.galleryNote),
       renderEmbeds(page.embeds, page.embedsTitle || "Video Embeds")
     ].join("");
+    setupGalleryVideo();
     observeReveals();
     app.focus({ preventScroll: true });
     scrollToPageTop();

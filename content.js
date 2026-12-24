@@ -161,8 +161,8 @@ window.portfolioContent = {
       lead: "Full assembly links and rendered models.",
       heroImage: "",
       galleryVideo: {
-        src: "assets/video/render-animation.mp4",
-        poster: "assets/video/render-animation-poster.jpg"
+        src: "assets/video/render-animation-v2.mp4",
+        poster: "assets/video/render-animation-v2-poster.jpg"
       },
       cadLinks: [
         { label: "FSAE Car : Summer before college", href: "https://cad.onshape.com/documents/df8758a449cf495eeeaa7ba0/w/ba96230b83cf074d708fa65c/e/3eb064eaf07092929480af54" },
@@ -329,15 +329,31 @@ const collectUsedImages = () => {
   return used;
 };
 
+const bottomRenders = new Set([
+  "assets/renders/68-final-1-frame-35-0.jpg",
+  "assets/renders/67-final-0-frame-0-0.jpg",
+  "assets/renders/66-final-0-frame-0-0-1.jpg",
+  "assets/renders/65-undertow-v1-2025-jan-12-05-33-20pm-000-customizedview44994323794-jpg.jpg",
+  "assets/renders/64-toasty-v2-render-2024-mar-14-12-50-49am-000-customizedview5179445874-jpg.jpg",
+  "assets/renders/62-swoorve-v13.jpg",
+  "assets/renders/61-r-2025-may-01-09-06-47pm-000-customizedview11054984155-jpg.jpg",
+  "assets/renders/60-masking-deposition-assembly-2026-jul-19-07-50-16am-000-customizedview7558570057-jpg.jpg",
+  "assets/renders/59-masking-deposition-assembly-2026-jul-19-07-35-09am-000-customizedview35652363442-jpg.jpg"
+]);
+
 if (renderLibrary.length) {
   const cadPage = window.portfolioContent.pages["cad-gallery"];
   const usedImages = collectUsedImages();
-  cadPage.gallery = (window.portfolioRenders || [])
+  const orderedRenders = (window.portfolioRenders || [])
     .filter((item) => !usedImages.has(item.local))
     .reverse()
     .map((item) => ({
       image: item.local
     }));
+  cadPage.gallery = [
+    ...orderedRenders.filter((item) => !bottomRenders.has(item.image)),
+    ...orderedRenders.filter((item) => bottomRenders.has(item.image))
+  ];
 }
 
 window.portfolioContent.pages["build-gallery"].gallery = [
