@@ -388,5 +388,30 @@ window.portfolioRenders = [
     "sourceName": "Image31.png",
     "local": "assets/renders/78-image31.jpg",
     "bytes": 58795
+  },
+  {
+    "sourceName": "Image30_000.png",
+    "local": "assets/renders/79-image30-000.jpg",
+    "bytes": 507562
+  },
+  {
+    "sourceName": "Image34.png",
+    "local": "assets/renders/80-image34.jpg",
+    "bytes": 542897
+  },
+  {
+    "sourceName": "Image37_000.png",
+    "local": "assets/renders/81-image37-000.jpg",
+    "bytes": 96006
+  },
+  {
+    "sourceName": "Image37_Toliver_BW_Wide.png",
+    "local": "assets/renders/82-image37-toliver-bw-wide.jpg",
+    "bytes": 169954
+  },
+  {
+    "sourceName": "Image39.png",
+    "local": "assets/renders/83-image39.jpg",
+    "bytes": 202245
   }
 ];
