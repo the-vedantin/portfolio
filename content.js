@@ -183,7 +183,7 @@ window.portfolioContent = {
         { label: "FRC Robot : Coaxial Concept", href: "https://cad.onshape.com/documents/24777e6873ec5ddc1b4777d0/w/e4656eff54bc243f3d2c99e3/e/925d6be072ce046b8bbdaed8" }
       ],
       galleryTitle: "Rendered Models",
-      galleryNote: "Disclaimer: I did not model anything on the UH 2025 or UH 2026 FRC robots. For the UH 2026 and 2027 FSAE cars, I worked on the suspension, not the full model. These images are my renders.",
+      disclaimer: "Disclaimer: I did not work on the 2025 FSAE car or the 2026 FRC robot.",
       gallery: [
         "https://lh3.googleusercontent.com/sitesv/AA5AbUBBV_geqnZ82GwzgTlJJa7Zmz-0Nqr0bSgXxKpKLZXVDRnTLjXo4TtibvJ1fI8NSHQTorDdf8eG0J27Q5fi6-2mssPuYr2Xyq35B4V67HIRq04Ue5rdwU7eCxr6zUHdJY9LwreDK7htoZYOau08i5EvcVQenIO5plZNxs9q3CkvEhxlWlqVvVwtasUxv3fLd9MuXERUcXyrRUaTep6Ek-1KPL2kp-ALg0yOBzA=w1280",
         "https://lh3.googleusercontent.com/sitesv/AA5AbUCcrIlaMmJtbQeNx53UGlteHR3652svgPcw7-yCF4MtBV8h-rD9W6WHD2NJ_rVUqPkqwuPsf1t6EQVUbz4jMsmtME3HDiOiVSpvzH0X_dCntQwAsmCBham93E73QzJkej5IEwHKC8hOxQddLPzB7Doky1KZtMNqNwajVvl5W5hfm-YDovAQ8r02OGEJeSDgE9XteN9pqDgZTk92MwVbR7N7cZwGTZ5wOZfibP8=w1280",

@@ -340,6 +340,15 @@
     `;
   }
 
+  function renderDisclaimer(note) {
+    if (!note) return "";
+    return `
+      <section class="section wide-section reveal">
+        <p class="page-disclaimer">${note}</p>
+      </section>
+    `;
+  }
+
   function renderEmbeds(embeds, title) {
     if (!embeds || embeds.length === 0) return "";
     return `
@@ -382,6 +391,7 @@
         : renderGallery(page.gallery, page.galleryTitle || "Gallery", page.galleryNote, null),
       renderPhotoGallery(page.photos, page.galleryTitle, page.galleryNote),
       renderEmbeds(page.embeds, page.embedsTitle || "Video Embeds"),
+      renderDisclaimer(page.disclaimer),
       renderCadList(page.cadLinks)
     ].join("");
     setupGalleryVideo();
