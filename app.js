@@ -368,7 +368,7 @@
       const linkRoute = routeFromPath(new URL(link.getAttribute("href"), window.location.origin).pathname);
       link.classList.toggle("is-active", linkRoute === route);
     });
-    const galleryOwnsCadLinks = page.gallery && page.gallery.length && page.cadLinks && page.cadLinks.length;
+    const galleryIsMasonry = page.galleryLayout === "masonry";
     app.innerHTML = [
       page.hideHero ? "" : renderHero(page),
       renderHighlights(page.highlights),
@@ -376,11 +376,13 @@
       renderEmbeds(page.featuredEmbeds, page.featuredEmbedsTitle),
       renderProjects(page.projects),
       renderGalleryLinks(page.galleryLinks),
-      galleryOwnsCadLinks ? "" : renderCadList(page.cadLinks),
       renderGalleryVideo(page.galleryVideo),
-      renderGallery(page.gallery, page.galleryTitle || "Gallery", page.galleryNote, galleryOwnsCadLinks ? page.cadLinks : null),
+      galleryIsMasonry
+        ? renderPhotoGallery(page.gallery, page.galleryTitle || "Gallery", page.galleryNote)
+        : renderGallery(page.gallery, page.galleryTitle || "Gallery", page.galleryNote, null),
       renderPhotoGallery(page.photos, page.galleryTitle, page.galleryNote),
-      renderEmbeds(page.embeds, page.embedsTitle || "Video Embeds")
+      renderEmbeds(page.embeds, page.embedsTitle || "Video Embeds"),
+      renderCadList(page.cadLinks)
     ].join("");
     setupGalleryVideo();
     observeReveals();
