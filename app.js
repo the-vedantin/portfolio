@@ -229,7 +229,7 @@
     `;
   }
 
-  function renderPhotoGallery(items, title, note) {
+  function renderPhotoGallery(items, title, note, rows) {
     if (!items || items.length === 0) return "";
     return `
       <section class="section wide-section reveal">
@@ -238,7 +238,7 @@
           ${title ? `<h2>${title}</h2>` : ""}
           ${note ? `<p>${note}</p>` : ""}
         </div>` : ""}
-        <div class="photo-grid">
+        <div class="photo-grid${rows ? " is-rows" : ""}">
           ${items.map((item, index) => {
             const itemImage = typeof item === "string" ? item : item.image;
             const itemTitle = typeof item === "string" ? "" : item.title;
@@ -378,7 +378,7 @@
       renderGalleryLinks(page.galleryLinks),
       renderGalleryVideo(page.galleryVideo),
       galleryIsMasonry
-        ? renderPhotoGallery(page.gallery, page.galleryTitle || "Gallery", page.galleryNote)
+        ? renderPhotoGallery(page.gallery, page.galleryTitle || "Gallery", page.galleryNote, true)
         : renderGallery(page.gallery, page.galleryTitle || "Gallery", page.galleryNote, null),
       renderPhotoGallery(page.photos, page.galleryTitle, page.galleryNote),
       renderEmbeds(page.embeds, page.embedsTitle || "Video Embeds"),
